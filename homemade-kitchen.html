@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Fresh, homemade fast food from Homemade Kitchen. Explore the menu and call to order.">
+  <title>Homemade Kitchen | Freshly Made with Love</title>
+  <style>
+    :root {
+      --cream: #fff9ef;
+      --paper: #fffdf8;
+      --ink: #29251f;
+      --muted: #766d61;
+      --tomato: #c65335;
+      --tomato-dark: #a94129;
+      --sage: #637b58;
+      --line: #eadfce;
+      --gold: #e9b85b;
+      --shadow: 0 18px 50px rgba(70, 48, 25, .10);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--ink); background: var(--cream);
+      font-family: ui-rounded, "Trebuchet MS", Arial, sans-serif; line-height: 1.55;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; }
+    .container { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    .topbar {
+      background: #2f3b2d; color: #fff9ef; font-size: .82rem;
+      text-align: center; padding: 8px 16px; letter-spacing: .04em;
+    }
+    header {
+      position: sticky; top: 0; z-index: 10; background: rgba(255,249,239,.94);
+      backdrop-filter: blur(12px); border-bottom: 1px solid rgba(234,223,206,.8);
+    }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 900; font-size: 1.15rem; letter-spacing: -.04em; }
+    .brand-mark {
+      width: 43px; height: 43px; border-radius: 14px; display: grid; place-items: center;
+      color: white; background: var(--tomato); font-size: 1.35rem; box-shadow: 0 7px 16px #c6533533;
+    }
+    .brand small { display: block; color: var(--sage); font-size: .62rem; letter-spacing: .17em; text-transform: uppercase; font-weight: 800; margin-top: -3px; }
+    .nav-links { display: flex; align-items: center; gap: 28px; color: #62594e; font-size: .91rem; font-weight: 700; }
+    .nav-links a:hover { color: var(--tomato); }
+    .btn {
+      border: 0; display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      background: var(--tomato); color: white; padding: 13px 20px; border-radius: 999px;
+      font-weight: 800; cursor: pointer; box-shadow: 0 8px 18px #c6533528; transition: .2s ease;
+    }
+    .btn:hover { background: var(--tomato-dark); transform: translateY(-2px); }
+    .btn-outline { background: transparent; color: var(--tomato); border: 1.5px solid #d9a18f; box-shadow: none; }
+    .btn-outline:hover { color: white; }
+    .hero { padding: 72px 0 62px; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1.02fr .98fr; align-items: center; gap: 56px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--sage); text-transform: uppercase; font-weight: 900; letter-spacing: .16em; font-size: .72rem; }
+    h1 { font-family: Georgia, serif; font-size: clamp(3rem, 6vw, 5.35rem); line-height: .99; letter-spacing: -.055em; margin: 18px 0; max-width: 620px; }
+    h1 em { color: var(--tomato); font-weight: 500; }
+    .hero-copy { max-width: 500px; color: var(--muted); font-size: 1.08rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .hero-note { margin-top: 25px; color: #887d6e; font-size: .85rem; }
+    .hero-art { position: relative; min-height: 450px; display: grid; place-items: center; }
+    .hero-art:before {
+      content: ""; position: absolute; width: 390px; height: 390px; border-radius: 50%;
+      background: #f0dfc6; right: 5%; top: 4%;
+    }
+    .hero-photo {
+      position: relative; z-index: 1; width: min(100%, 480px); height: 390px; object-fit: cover;
+      border-radius: 48% 48% 24px 24px; box-shadow: var(--shadow); border: 10px solid var(--paper);
+      transform: rotate(2deg);
+    }
+    .floating-note {
+      position: absolute; z-index: 2; left: -5px; bottom: 36px; background: var(--paper);
+      padding: 14px 18px; border-radius: 16px; box-shadow: var(--shadow); font-weight: 800;
+      transform: rotate(-4deg);
+    }
+    .floating-note span { display: block; color: var(--sage); font-size: .72rem; font-weight: 700; }
+    .section { padding: 74px 0; }
+    .section-head { text-align: center; max-width: 620px; margin: 0 auto 38px; }
+    .section-head h2 { font: 700 clamp(2.2rem, 4vw, 3.2rem)/1.1 Georgia, serif; letter-spacing: -.04em; margin: 10px 0; }
+    .section-head p { color: var(--muted); margin: 0; }
+    .menu-section { background: #f7efe2; }
+    .menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .food-card {
+      background: var(--paper); border: 1px solid #eee3d4; border-radius: 20px; overflow: hidden;
+      box-shadow: 0 8px 25px rgba(70,48,25,.045); transition: .2s ease;
+    }
+    .food-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    .food-image { width: 100%; height: 205px; object-fit: cover; display: block; background: #e9dfd1; }
+    .food-content { padding: 19px 20px 21px; }
+    .food-title-row { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
+    .food-title-row h3 { margin: 0; font: 700 1.35rem Georgia, serif; }
+    .price { color: var(--tomato); white-space: nowrap; font-weight: 900; }
+    .food-content p { color: var(--muted); font-size: .9rem; margin: 9px 0 15px; min-height: 43px; }
+    .food-order { color: var(--sage); font-size: .84rem; font-weight: 900; }
+    .kitchen-strip { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-top: 34px; }
+    .kitchen-point { background: #fffaf1; border: 1px solid var(--line); padding: 18px; border-radius: 16px; text-align: center; }
+    .kitchen-point b { display: block; margin: 5px 0 2px; }
+    .kitchen-point span { color: var(--muted); font-size: .85rem; }
+    .about-grid { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: 55px; }
+    .about-photo { width: 100%; height: 360px; object-fit: cover; border-radius: 24px; box-shadow: var(--shadow); }
+    .about-copy h2 { font: 700 clamp(2.2rem,4vw,3.1rem)/1.1 Georgia,serif; margin: 12px 0; letter-spacing: -.04em; }
+    .about-copy p { color: var(--muted); }
+    .order-section { background: #2f3b2d; color: #fff9ef; }
+    .order-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 55px; align-items: start; }
+    .order-intro h2 { font: 700 clamp(2.2rem,4vw,3.1rem)/1.1 Georgia,serif; margin: 12px 0; letter-spacing: -.04em; }
+    .order-intro p { color: #d8dfd1; }
+    .phone-large { display: inline-block; margin-top: 15px; font-size: 1.35rem; font-weight: 900; color: #f2c77d; }
+    .order-form { background: #fffdf8; color: var(--ink); padding: 28px; border-radius: 22px; box-shadow: 0 20px 45px #1118; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .field { margin-bottom: 16px; }
+    label { display: block; font-size: .82rem; font-weight: 900; margin-bottom: 7px; color: #4d463d; }
+    input, select {
+      width: 100%; border: 1px solid #e5d9c8; background: #fffaf3; color: var(--ink);
+      padding: 13px 14px; border-radius: 11px; outline: none;
+    }
+    input:focus, select:focus { border-color: var(--sage); box-shadow: 0 0 0 3px #637b581a; }
+    .form-help { color: var(--muted); font-size: .78rem; margin: 10px 0 17px; }
+    .order-form .btn { width: 100%; }
+    .form-message { display: none; margin-top: 12px; color: var(--sage); font-weight: 800; font-size: .88rem; }
+    footer { padding: 25px 0; background: #253023; color: #d7ddcf; font-size: .84rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .footer-inner strong { color: #fff9ef; }
+    @media (max-width: 820px) {
+      .hero-grid, .about-grid, .order-grid { grid-template-columns: 1fr; gap: 32px; }
+      .hero { padding-top: 48px; }
+      .hero-art { min-height: 360px; }
+      .hero-photo { height: 320px; max-width: 420px; }
+      .hero-art:before { width: 320px; height: 320px; right: 10%; }
+      .menu-grid { grid-template-columns: repeat(2,1fr); }
+      .about-photo { height: 300px; }
+    }
+    @media (max-width: 560px) {
+      .container { width: min(100% - 28px, 1120px); }
+      .nav { min-height: 66px; }
+      .nav-links { display: none; }
+      .nav > .btn { padding: 10px 14px; font-size: .82rem; }
+      .hero { padding: 42px 0; }
+      .hero-art { min-height: 300px; }
+      .hero-photo { height: 270px; width: 90%; }
+      .hero-art:before { width: 260px; height: 260px; }
+      .floating-note { left: 0; bottom: 10px; }
+      .section { padding: 56px 0; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .food-image { height: 220px; }
+      .kitchen-strip { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; gap: 0; }
+      .order-form { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">Freshly prepared at home · Made with care, served with love</div>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="Homemade Kitchen home">
+        <span class="brand-mark">♨</span>
+        <span>Homemade Kitchen<small>Fresh · Tasty · Homemade</small></span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#home">Home</a><a href="#menu">Our Menu</a><a href="#about">Our Kitchen</a><a href="#order">Contact</a>
+      </nav>
+      <a class="btn" href="tel:01612655198">☎ Call to Order</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">♡ A little taste of home</div>
+          <h1>Good food.<br><em>Made at home.</em></h1>
+          <p class="hero-copy">Craving something delicious? Discover our homemade fast-food favourites, freshly prepared with care and ready to make your day tastier.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#menu">Explore the Menu <span>→</span></a>
+            <a class="btn btn-outline" href="tel:01612655198">☎ 01612-655198</a>
+          </div>
+          <p class="hero-note">Homemade goodness in every bite.</p>
+        </div>
+        <div class="hero-art">
+          <img class="hero-photo" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1000&q=85" alt="Fresh burger served with homemade-style ingredients">
+          <div class="floating-note">Made fresh, made happy <span>From our kitchen to you ✦</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section menu-section" id="menu">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Fresh from our kitchen</div>
+          <h2>Something delicious for everyone</h2>
+          <p>Take a look at our homemade favourites. Call us to ask about today's availability and place your order.</p>
+        </div>
+        <div class="menu-grid">
+          <article class="food-card">
+            <img class="food-image" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=85" alt="Homemade burger">
+            <div class="food-content"><div class="food-title-row"><h3>Burger</h3><span class="price">৳ —</span></div><p>A satisfying burger made with a delicious combination of fresh ingredients.</p><a class="food-order" href="tel:01612655198">CALL TO ORDER →</a></div>
+          </article>
+          <article class="food-card">
+            <img class="food-image" src="https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&fit=crop&w=800&q=85" alt="Freshly baked pizza">
+            <div class="food-content"><div class="food-title-row"><h3>Pizza</h3><span class="price">৳ —</span></div><p>A comforting pizza treat, prepared fresh for a tasty meal.</p><a class="food-order" href="tel:01612655198">CALL TO ORDER →</a></div>
+          </article>
+          <article class="food-card">
+            <img class="food-image" src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=800&q=85" alt="Fresh sandwich">
+            <div class="food-content"><div class="food-title-row"><h3>Sandwich</h3><span class="price">৳ —</span></div><p>A tasty, easy-to-love bite for lunch, snacks or anytime cravings.</p><a class="food-order" href="tel:01612655198">CALL TO ORDER →</a></div>
+          </article>
+          <article class="food-card">
+            <img class="food-image" src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=800&q=85" alt="Crispy french fries">
+            <div class="food-content"><div class="food-title-row"><h3>French Fries</h3><span class="price">৳ —</span></div><p>Golden, crispy fries that make the perfect snack or side.</p><a class="food-order" href="tel:01612655198">CALL TO ORDER →</a></div>
+          </article>
+          <article class="food-card">
+            <img class="food-image" src="https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=800&q=85" alt="Crispy chicken nuggets">
+            <div class="food-content"><div class="food-title-row"><h3>Chicken Nuggets</h3><span class="price">৳ —</span></div><p>Bite-sized, crispy chicken favourites for sharing or enjoying solo.</p><a class="food-order" href="tel:01612655198">CALL TO ORDER →</a></div>
+          </article>
+        </div>
+        <div class="kitchen-strip">
+          <div class="kitchen-point">🥬<b>Fresh ingredients</b><span>Prepared with care</span></div>
+          <div class="kitchen-point">🏡<b>Made at home</b><span>A warm homemade touch</span></div>
+          <div class="kitchen-point">♡<b>Made with love</b><span>Good food, happy moments</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <img class="about-photo" src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=1000&q=85" alt="Warm and welcoming home kitchen">
+        <div class="about-copy">
+          <div class="eyebrow">Welcome to our kitchen</div>
+          <h2>A homemade touch makes it special.</h2>
+          <p>At Homemade Kitchen, we believe good food should feel comforting, satisfying and full of care. We make fast-food favourites at home and bring you a simple, friendly way to enjoy them.</p>
+          <p>Browse the menu, choose what you love and give us a call. We'd be happy to hear from you!</p>
+          <a class="btn" href="tel:01612655198">Let's Talk Food ☎</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section order-section" id="order">
+      <div class="container order-grid">
+        <div class="order-intro">
+          <div class="eyebrow" style="color:#e9c47e">Ready for a tasty bite?</div>
+          <h2>Let's get your order started.</h2>
+          <p>Fill in your order details below, then tap the call button. Your details are not saved or sent anywhere—the form simply helps you prepare what to tell us over the phone.</p>
+          <a class="phone-large" href="tel:01612655198">☎ 01612-655198</a>
+        </div>
+        <form class="order-form" id="orderForm">
+          <div class="form-row">
+            <div class="field"><label for="customerName">Your name</label><input id="customerName" name="customerName" type="text" placeholder="Enter your name" required></div>
+            <div class="field"><label for="customerPhone">Your phone number</label><input id="customerPhone" name="customerPhone" type="tel" placeholder="Your contact number" required></div>
+          </div>
+          <div class="form-row">
+            <div class="field"><label for="food">Choose your food</label>
+              <select id="food" name="food" required>
+                <option value="">Select a food item</option><option>Burger</option><option>Pizza</option><option>Sandwich</option><option>French Fries</option><option>Chicken Nuggets</option>
+              </select>
+            </div>
+            <div class="field"><label for="quantity">Quantity</label><input id="quantity" name="quantity" type="number" min="1" value="1" required></div>
+          </div>
+          <p class="form-help">No online submission or data storage. When you call, please share these details with the seller.</p>
+          <button class="btn" type="submit">☎ Call Homemade Kitchen</button>
+          <div class="form-message" id="formMessage" role="status">Your details are ready. Your phone app should open now—please tell us your order over the call.</div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><strong>Homemade Kitchen</strong> · Freshly made with love.</div>
+      <div>Call to order: <a href="tel:01612655198"><strong>01612-655198</strong></a></div>
+      <div>© <span id="year"></span> Homemade Kitchen</div>
+    </div>
+  </footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('orderForm').addEventListener('submit', function (event) {
+      event.preventDefault();
+      if (!this.reportValidity()) return;
+      document.getElementById('formMessage').style.display = 'block';
+      window.location.href = 'tel:01612655198';
+    });
+  </script>
+</body>
+</html>
