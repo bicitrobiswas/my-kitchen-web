@@ -102,6 +102,34 @@
     .about-photo { width: 100%; height: 360px; object-fit: cover; border-radius: 24px; box-shadow: var(--shadow); }
     .about-copy h2 { font: 700 clamp(2.2rem,4vw,3.1rem)/1.1 Georgia,serif; margin: 12px 0; letter-spacing: -.04em; }
     .about-copy p { color: var(--muted); }
+    .owner-section { background: var(--paper); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .owner-grid { display: grid; grid-template-columns: .85fr 1.15fr; align-items: center; gap: 55px; }
+    .owner-photo-wrap { position: relative; min-height: 440px; display: grid; place-items: center; }
+    .owner-photo-wrap:before {
+      content: ""; position: absolute; width: 370px; height: 370px; border-radius: 50%;
+      background: #f0dfc6; right: 4%; top: 5%;
+    }
+    .owner-photo {
+      position: relative; z-index: 1; width: min(100%, 355px); height: 430px; object-fit: cover;
+      border-radius: 180px 180px 24px 24px; box-shadow: var(--shadow);
+      border: 10px solid var(--cream);
+    }
+    .owner-badge {
+      position: absolute; z-index: 2; right: 2px; bottom: 32px; background: var(--paper);
+      padding: 13px 17px; border-radius: 16px; box-shadow: var(--shadow); font-weight: 800;
+      font-size: .88rem; transform: rotate(3deg);
+    }
+    .owner-badge span { display: block; color: var(--sage); font-size: .72rem; font-weight: 700; }
+    .owner-copy h2 { font: 700 clamp(2.2rem,4vw,3.1rem)/1.1 Georgia,serif; margin: 12px 0; letter-spacing: -.04em; }
+    .owner-copy p { color: var(--muted); }
+    .owner-facts { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin: 24px 0; }
+    .owner-fact { background: #fffaf1; border: 1px solid var(--line); padding: 14px 12px; border-radius: 14px; text-align: center; }
+    .owner-fact b { display: block; margin-top: 5px; font-size: .9rem; }
+    .owner-fact span { color: var(--muted); font-size: .78rem; }
+    .owner-quote {
+      margin: 0 0 24px; padding: 14px 18px; border-left: 3px solid var(--tomato);
+      background: #fbf3e8; border-radius: 0 12px 12px 0; font-style: italic; color: #5d5348;
+    }
     .order-section { background: #2f3b2d; color: #fff9ef; }
     .order-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 55px; align-items: start; }
     .order-intro h2 { font: 700 clamp(2.2rem,4vw,3.1rem)/1.1 Georgia,serif; margin: 12px 0; letter-spacing: -.04em; }
@@ -123,13 +151,16 @@
     .footer-inner { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
     .footer-inner strong { color: #fff9ef; }
     @media (max-width: 820px) {
-      .hero-grid, .about-grid, .order-grid { grid-template-columns: 1fr; gap: 32px; }
+      .hero-grid, .about-grid, .owner-grid, .order-grid { grid-template-columns: 1fr; gap: 32px; }
       .hero { padding-top: 48px; }
       .hero-art { min-height: 360px; }
       .hero-photo { height: 320px; max-width: 420px; }
       .hero-art:before { width: 320px; height: 320px; right: 10%; }
       .menu-grid { grid-template-columns: repeat(2,1fr); }
       .about-photo { height: 300px; }
+      .owner-photo-wrap { min-height: 370px; }
+      .owner-photo { height: 340px; max-width: 340px; }
+      .owner-photo-wrap:before { width: 300px; height: 300px; right: 8%; }
     }
     @media (max-width: 560px) {
       .container { width: min(100% - 28px, 1120px); }
@@ -145,6 +176,11 @@
       .menu-grid { grid-template-columns: 1fr; }
       .food-image { height: 220px; }
       .kitchen-strip { grid-template-columns: 1fr; }
+      .owner-photo-wrap { min-height: 320px; }
+      .owner-photo { height: 290px; width: 85%; }
+      .owner-photo-wrap:before { width: 250px; height: 250px; }
+      .owner-badge { right: 0; bottom: 8px; }
+      .owner-facts { grid-template-columns: 1fr; }
       .form-row { grid-template-columns: 1fr; gap: 0; }
       .order-form { padding: 20px; }
     }
@@ -159,7 +195,7 @@
         <span>Homemade Kitchen<small>Fresh · Tasty · Homemade</small></span>
       </a>
       <nav class="nav-links" aria-label="Main navigation">
-        <a href="#home">Home</a><a href="#menu">Our Menu</a><a href="#about">Our Kitchen</a><a href="#order">Contact</a>
+        <a href="#home">Home</a><a href="#menu">Our Menu</a><a href="#about">Our Kitchen</a><a href="#owner">Meet the Owner</a><a href="#order">Contact</a>
       </nav>
       <a class="btn" href="tel:01612655198">☎ Call to Order</a>
     </div>
@@ -231,6 +267,29 @@
           <p>At Homemade Kitchen, we believe good food should feel comforting, satisfying and full of care. We make fast-food favourites at home and bring you a simple, friendly way to enjoy them.</p>
           <p>Browse the menu, choose what you love and give us a call. We'd be happy to hear from you!</p>
           <a class="btn" href="tel:01612655198">Let's Talk Food ☎</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- DUMMY OWNER PROFILE: replace the name, photo, bio, facts, and quote with real details -->
+    <section class="section owner-section" id="owner">
+      <div class="container owner-grid">
+        <div class="owner-photo-wrap">
+          <img class="owner-photo" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=85" alt="Portrait of Tasnim Rahman, owner of Homemade Kitchen">
+          <div class="owner-badge">♡ Hi, I'm Tasnim <span>The face behind the kitchen</span></div>
+        </div>
+        <div class="owner-copy">
+          <div class="eyebrow">Meet the owner</div>
+          <h2>Cooking from our home to your table.</h2>
+          <p>Hi! I'm <strong>Tasnim Rahman</strong>, the owner and home chef behind Homemade Kitchen. What started as a small weekend habit of making burgers and snacks for my family quickly became a little neighbourhood favourite.</p>
+          <p>I still prepare every order in our own kitchen, using fresh ingredients and the same care I'd put into a meal for someone I love. Thank you for letting us be part of your cravings!</p>
+          <div class="owner-facts">
+            <div class="owner-fact">👩‍🍳<b>Tasnim Rahman</b><span>Owner &amp; Home Chef</span></div>
+            <div class="owner-fact">📍<b>Dhaka</b><span>Home-based kitchen</span></div>
+            <div class="owner-fact">🍔<b>Since 2019</b><span>Cooking with love</span></div>
+          </div>
+          <blockquote class="owner-quote">"Good food doesn't need a fancy kitchen — just fresh ingredients and a little love."</blockquote>
+          <a class="btn" href="tel:01612655198">☎ Say Hello / Order</a>
         </div>
       </div>
     </section>
